@@ -74,6 +74,15 @@ swift test
 | `⌘Z` | Reset displays to their initial positions before launch |
 | `Esc` | Cancel active drag, or hide overlay to menu bar |
 
+### Tips for Mixed-DPI Setups (e.g., MacBook + External Monitor)
+
+When two monitors share the same logical pixel density (`mm/pt`, such as two identical 27" monitors at the same scaling), aligning a single point aligns the entire edge 1:1 from top to bottom.
+
+When mixing displays with different logical densities — for example, a 27" 4K/5K external monitor at `2560 × 1440` (approx. `0.236 mm/pt`) next to a 16" MacBook Pro at `1728 × 1117` (approx. `0.199 mm/pt`) — macOS display arrangement only translates logical `pt` origins and does not rescale pointer crossing across different physical densities. As a result, physical alignment can match exactly at one chosen height and drift linearly toward the far top and bottom edges:
+
+- **Align at your everyday crossing height**: Position the horizontal guide line near the middle of the smaller display (where your cursor crosses most often) and drag the cyan seam handle to align there.
+- **Match logical scaling if you want near-1:1 full-edge alignment**: Switching a 16" MacBook Pro to the next larger-text macOS scaling step (`1496 × 967`, `0.230 mm/pt`) brings it within 3% of a 27" `2560 × 1440` display across the full screen height.
+
 ## How It Works
 
 1. **Native CoreGraphics API**: Uses `CGBeginDisplayConfiguration`, `CGConfigureDisplayOrigin`, and `CGCompleteDisplayConfiguration(..., .permanently)` — the same underlying display arrangement API used by macOS System Settings, requiring zero special permissions.
